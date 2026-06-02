@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengaluru House Price Predictor | Student ML Project</title>
+    <meta name="description" content="A student machine learning project developed by Sarthak Gharat using linear regression models to predict residential real estate valuations in Bengaluru.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Floating Glass Navbar -->
+    <header class="container">
+        <nav class="navbar" id="navbar">
+            <a href="#" class="nav-brand">
+             Flatprice.AI
+            </a>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#features">Methodology</a></li>
+                <li><a href="#pipeline">Data Pipeline</a></li>
+            </ul>
+            <a href="/predictor" class="nav-btn">Open Predictor</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="container hero" id="overview">
+            <div class="hero-content">
+                <div class="badge">Real Data ML Project</div>
+                <h1 class="hero-title">Bengaluru Flat <br><span class="gradient-text">Price Analyser</span></h1>
+                <p class="hero-desc">
+                    A machine learning project developed by <strong>Sarthak Gharat</strong>. This application processes residential housing listings in Bengaluru to train a Linear Regression model, predicting real estate values based on area, neighborhood, bathrooms, and bedroom counts.
+                </p>
+                <div class="hero-actions">
+                    <a href="/predictor" class="btn-primary">
+                        Launch Valuation Dashboard 
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="#pipeline" class="btn-secondary">View Data Pipeline</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="visual-wrapper">
+                    <img src="{{ url_for('static', filename='images/dashboard_preview.png') }}" class="visual-image" alt="Bengaluru Real Estate Predictor Interface Mockup">
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Bar Container -->
+        <section class="container">
+            <div class="glass-card stats-bar">
+                <div class="stat-item">
+                    <div class="stat-num">13,300+</div>
+                    <div class="stat-label">Dataset Records Cleaned</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">240+</div>
+                    <div class="stat-label">Neighborhoods Categorized</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">78.14%</div>
+                    <div class="stat-label">Model Test Accuracy</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Features Section -->
+        <section class="container features-section" id="features">
+            <div class="section-header">
+                <h2>Project Methodology</h2>
+                <p>An educational application of supervised learning pipelines, focusing on outlier filtering, spatial feature mapping, and regression metrics.</p>
+            </div>
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Linear Regression Model</h3>
+                    <p>Uses the Scikit-Learn library to fit a multi-variable regression algorithm, establishing weights for location features, sizes, and bath/BHK layouts.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Neighborhood Categorization</h3>
+                    <p>Implements one-hot encoding columns to represent different localities across Bengaluru, allowing submarket calculations based on spatial variables.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Outlier Denoising</h3>
+                    <p>Applies custom pandas filters during data processing to handle anomalous area proportions, bedroom-to-size inconsistencies, and null records.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Methodology / Model Timeline -->
+        <section class="container pipeline-section" id="pipeline">
+            <div class="section-header">
+                <h2>Project Data Pipeline</h2>
+                <p>Steps followed in the Python data processing and model fitting scripts.</p>
+            </div>
+            <div class="timeline">
+                <!-- Step 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content">
+                        <h3>1. Cleaning & Format Normalization</h3>
+                        <p>Loaded the raw listings CSV. Dropped the 'society' column, removed null values, parsed range entries in square footage, and structured room units.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h3>2. Feature Selection & Outlier Mitigation</h3>
+                        <p>Evaluated square footage ratios to prevent extreme size entries, filtered bedroom size ratios, and eliminated price outliers using mean and standard deviation groupings.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content">
+                        <h3>3. Variable Dummification</h3>
+                        <p>Encoded categorical location strings using Pandas get_dummies to translate text labels into numeric indicators compatible with mathematical models.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h3>4. Fitting, Testing & Exporting</h3>
+                        <p>Split observations 80/20 into train/test sets, fitted a Scikit-Learn estimator, verified test parameters, and serialized variables into Joblib binary structures for Flask.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Callout Block -->
+        <section class="container cta-banner">
+            <h2>Test the Estimation Engine</h2>
+            <p>Try out the model parameters directly by choosing residential locations, area boundaries, and housing designs.</p>
+            <a href="/predictor" class="btn-primary">
+                Open Predictor Tool
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Developed by <strong>Sarthak Gharat</strong> | Machine Learning Academic Project | June 2026</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scrolling Script -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

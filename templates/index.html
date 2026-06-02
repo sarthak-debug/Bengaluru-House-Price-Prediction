@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengaluru House Price Predictor | Estimation Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Floating Glass Navbar -->
+    <header class="container">
+        <nav class="navbar" id="navbar">
+            <a href="/" class="nav-brand">
+             Flatprice.AI
+            </a>
+            <ul class="nav-links">
+                <li><a href="/#overview">Overview</a></li>
+                <li><a href="/#features">Methodology</a></li>
+                <li><a href="/#pipeline">Data Pipeline</a></li>
+            </ul>
+            <a href="/" class="nav-btn">Back to Home</a>
+        </nav>
+    </header>
+
+    <!-- Predictor Page Wrapper -->
+    <main class="container predictor-wrapper">
+        
+        <a href="/" class="back-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back to Overview
+        </a>
+
+        <div class="predictor-title">
+            <h1>House Price Prediction System</h1>
+            <p style="margin-top: 6px; font-weight: 500; color: var(--primary);">Real Data ML Project • Model trained by Sarthak Gharat</p>
+        </div>
+
+        <div class="glass-card">
+            <form action="/predictor" method="post">
+                
+                <!-- Location Selector -->
+                <div class="form-group">
+                    <label class="form-label" for="location">Neighborhood Location</label>
+                    <select class="input-glass" name="location" id="location" required>
+                        <option value="" disabled {{ 'selected' if not selected_location else '' }}>
+                            Select Bengaluru Location
+                        </option>
+                        {% for location in locations %}
+                        <option value="{{ location }}" {{ 'selected' if selected_location == location else '' }}>
+                            {{ location }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Total Sqft -->
+                <div class="form-group">
+                    <label class="form-label" for="sqft">Total Square Feet (Area)</label>
+                    <input type="number" 
+                           id="sqft" 
+                           class="input-glass" 
+                           name="sqft" 
+                           placeholder="e.g. 1500" 
+                           value="{{ sqft if sqft else '' }}" 
+                           required>
+                </div>
+
+                <!-- Bathrooms -->
+                <div class="form-group">
+                    <label class="form-label" for="bath">Number of Bathrooms</label>
+                    <input type="number" 
+                           id="bath" 
+                           class="input-glass" 
+                           name="bath" 
+                           placeholder="e.g. 2" 
+                           min="1" 
+                           max="10" 
+                           value="{{ bath if bath else '' }}" 
+                           required>
+                </div>
+
+                <!-- BHK -->
+                <div class="form-group">
+                    <label class="form-label" for="bhk">BHK Size (Bedrooms)</label>
+                    <input type="number" 
+                           id="bhk" 
+                           class="input-glass" 
+                           name="bhk" 
+                           placeholder="e.g. 3" 
+                           min="1" 
+                           max="10" 
+                           value="{{ bhk if bhk else '' }}" 
+                           required>
+                </div>
+
+                <!-- Submit Button -->
+                <div style="margin-top: 24px;">
+                    <button class="btn-primary" type="submit" style="width: 100%; justify-content: center; padding: 14px;">
+                        Calculate Estimated Price
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Results Section -->
+            {% if prediction_text %}
+            <div class="prediction-box">
+                <p style="text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">Valuation Output</p>
+                <h3>{{ prediction_text }}</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">*Estimations are computed using multi-variable linear regression mappings.</p>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Developed by <strong>Sarthak Gharat</strong> | Machine Learning Academic Project | June 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
